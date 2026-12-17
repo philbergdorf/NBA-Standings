@@ -1,0 +1,36 @@
+name: Update 2026-27 NBA Standings
+
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-standings:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest 2026-27 standings
+        run: python3 scripts/fetch_season.py --season 2026-27
+
+      - name: Commit and push updated standings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/2026-27.json data/seasons.json
+          if git diff --staged --quiet; then
+            echo "No standings changes to commit."
+            exit 0
+          fi
+          git commit -m "Update 2026-27 NBA standings ($(date -u +%Y-%m-%d))"
+          git push

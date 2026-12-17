@@ -1,0 +1,14 @@
+[
+  {
+    "id": "2026-27",
+    "label": "2026–27",
+    "file": "data/2026-27.json",
+    "live": true
+  },
+  {
+    "id": "2025-26",
+    "label": "2025–26",
+    "file": "data/2025-26.json",
+    "live": false
+  }
+]
